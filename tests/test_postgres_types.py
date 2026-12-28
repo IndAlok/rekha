@@ -21,7 +21,7 @@ IST = ZoneInfo("Asia/Kolkata")
 
 
 def test_as_utc_naive_and_ist():
-    naive = datetime(2026, 9, 10, 14, 0, 0)  # noqa: DTZ001
+    naive = datetime(2026, 9, 10, 14, 0, 0)
     assert as_utc(naive) == datetime(2026, 9, 10, 14, 0, tzinfo=UTC)
     ist = datetime(2026, 9, 10, 14, 0, tzinfo=IST)
     assert as_utc(ist) == datetime(2026, 9, 10, 8, 30, tzinfo=UTC)
@@ -37,10 +37,10 @@ def test_coerce_utc_accepts_iso_and_date():
 
 def test_tz_datetime_bind_and_result():
     col = TzDateTime()
-    bound = col.process_bind_param(datetime(2026, 1, 2, 3, 4, 5), None)  # noqa: DTZ001
+    bound = col.process_bind_param(datetime(2026, 1, 2, 3, 4, 5), None)
     assert bound.tzinfo is not None
     assert bound == datetime(2026, 1, 2, 3, 4, 5, tzinfo=UTC)
-    back = col.process_result_value(datetime(2026, 1, 2, 3, 4, 5), None)  # noqa: DTZ001
+    back = col.process_result_value(datetime(2026, 1, 2, 3, 4, 5), None)
     assert back == datetime(2026, 1, 2, 3, 4, 5, tzinfo=UTC)
     assert col.process_bind_param(None, None) is None
     assert col.process_bind_param("2026-01-02T03:04:05Z", None) == datetime(2026, 1, 2, 3, 4, 5, tzinfo=UTC)
@@ -105,7 +105,7 @@ def test_db_json_strips_null_bytes():
 
 
 def test_complaint_and_job_accept_naive():
-    naive = datetime(2026, 9, 1, 12, 0, 0)  # noqa: DTZ001
+    naive = datetime(2026, 9, 1, 12, 0, 0)
     ComplaintStore.record("cust-naive-dt", naive, source="case")
     assert ComplaintStore.throttled("cust-naive-dt", naive) is False
     state = ComplaintStore.state("cust-naive-dt", naive)
@@ -120,7 +120,7 @@ def test_complaint_and_job_accept_naive():
 
 
 def test_case_hours_and_consent_accept_naive():
-    naive = datetime(2026, 9, 1, 12, 0, 0)  # noqa: DTZ001
+    naive = datetime(2026, 9, 1, 12, 0, 0)
     CaseStore.upsert({"id": "c-naive-hours", "customer_id": "cust-naive-hours", "hours_since_failure": 2})
     hours = CaseStore.hours_since_failure("c-naive-hours", naive)
     assert hours is not None
