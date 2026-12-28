@@ -23,7 +23,7 @@ dev = [
   "ruff>=0.8.0",
 ]
 razorpay = [
-  "razorpay>=1.4.0",
+  "razorpay>=2.0.2",
 ]
 postgres = [
   "psycopg[binary]>=3.2.0",
