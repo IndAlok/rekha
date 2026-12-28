@@ -12,9 +12,7 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # eslint-config-next doesn't work with these yet.
-      - dependency-name: eslint
-        update-types: ["version-update:semver-major"]
+      # typescript-eslint doesn't support version 7 yet.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
     groups:
